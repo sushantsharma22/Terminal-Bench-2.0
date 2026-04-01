@@ -1,0 +1,34 @@
+schema_version = "1.1"
+
+[task]
+name = "bespokelabs/missing-alembic-revision"
+description = "Recover a broken database migration chain for a Python API service."
+authors = [{ name = "Candidate", email = "candidate@example.com" }]
+keywords = ["devops", "backend", "python", "alembic", "migrations", "docker"]
+
+[metadata]
+category = "devops"
+difficulty = "hard"
+difficulty_explanation = """
+The environment contains a realistic production-style failure: the service cannot start because Alembic
+cannot resolve a missing revision in a multi-step migration chain. The agent must diagnose the error
+from logs, infer the missing migration intent from application behavior and schema expectations, and
+reconstruct a correct Alembic revision file (including revision ids and dependencies) so the upgrade
+path becomes valid and the API behaves correctly.
+"""
+
+[verifier]
+timeout_sec = 240.0
+
+[agent]
+timeout_sec = 240.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 3072
+storage_mb = 10240
+allow_internet = true
+
+[environment.runtime]
+python = "3.12"
